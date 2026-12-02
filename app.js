@@ -1257,30 +1257,21 @@ function showDragGuides() {
         const guideAt = document.getElementById('guideAt');
         const guideOne = document.getElementById('guideOne');
 
-        guideHira.style.left = `${rectHira.left}px`;
-        guideHira.style.top = `${rectHira.top}px`;
-        guideHira.style.width = `${rectHira.width}px`;
-        guideHira.style.height = `${rectHira.height}px`;
-
-        guideKata.style.left = `${rectKata.left}px`;
-        guideKata.style.top = `${rectKata.top}px`;
-        guideKata.style.width = `${rectKata.width}px`;
-        guideKata.style.height = `${rectKata.height}px`;
-
-        guideA.style.left = `${rectA.left}px`;
-        guideA.style.top = `${rectA.top}px`;
-        guideA.style.width = `${rectA.width}px`;
-        guideA.style.height = `${rectA.height}px`;
-
-        guideAt.style.left = `${rectAt.left}px`;
-        guideAt.style.top = `${rectAt.top}px`;
-        guideAt.style.width = `${rectAt.width}px`;
-        guideAt.style.height = `${rectAt.height}px`;
-
-        guideOne.style.left = `${rectOne.left}px`;
-        guideOne.style.top = `${rectOne.top}px`;
-        guideOne.style.width = `${rectOne.width}px`;
-        guideOne.style.height = `${rectOne.height}px`;
+        // 位置とサイズは下のキーに合わせ、文字サイズもキー幅から決める
+        // (ガイドは body 直下にあり cqw が画面幅基準になってしまうため px で指定)
+        const placeGuide = (el, rect) => {
+            el.style.left = `${rect.left}px`;
+            el.style.top = `${rect.top}px`;
+            el.style.width = `${rect.width}px`;
+            el.style.height = `${rect.height}px`;
+            el.style.fontSize = `${Math.min(rect.width, rect.height) * 0.7}px`;
+            el.style.borderWidth = `${rect.width * 0.045}px`;
+        };
+        placeGuide(guideHira, rectHira);
+        placeGuide(guideKata, rectKata);
+        placeGuide(guideA, rectA);
+        placeGuide(guideAt, rectAt);
+        placeGuide(guideOne, rectOne);
 
         dragGuideContainer.style.display = 'block';
         // オーバーレイを表示
