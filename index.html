@@ -45,6 +45,8 @@
                     <button class="menu-btn" id="btnPop">Pop Memo</button>
                     <button class="menu-btn" id="btnSave">Save</button>
                     <button class="menu-btn" id="btnClear">Clear</button>
+                    <button class="menu-btn" id="btnOffline">Offline Mode: OFF</button>
+                    <button class="menu-btn" id="btnHelp">Help</button>
                 </div>
             </div>
         </div>
@@ -74,14 +76,26 @@
                 </div>
             </div>
         </div>
+
+        <!-- ヘルプダイアログ -->
+        <div class="modal-overlay" id="helpModal">
+            <div class="help-dialog">
+                <div class="menu-title">Help</div>
+                <ul class="help-list">
+                    <li>オレンジのキーボード切り替えキーを押している間は大文字になります</li>
+                    <li>キーボード切り替えキーを押したまま指を動かし、表示される「あ・ア・A・&amp;・1」のキーの上で離すと、そのキーボードに切り替わります。キーボード切り替えキーをタップすると小文字に戻ります</li>
+                    <li>ひらがな入力はローマ字で打ちます。▶ で漢字に変換し、続けて ▶ で次の候補、◀ で前の候補に戻ります。上に出る候補をタップしても選べます。Enter で確定します</li>
+                    <li>矢印キーと Menu キーは「&amp;」のキーボードにあります</li>
+                    <li>文字の部分をタップすると、その位置にカーソルが移動します</li>
+                    <li>キーを1秒長押しすると連続で入力されます</li>
+                    <li>入力した文章は自動で保存され、次に開いたときも残っています</li>
+                    <li>Menu の Push Memo で今の文章をメモとして保存し、Pop Memo で呼び出せます。Save で文章をテキストファイルに保存できます</li>
+                    <li>Offline Mode をオンにすると電波の届かない場所でも使えます</li>
+                </ul>
+                <button class="menu-btn" id="btnHelpClose">Close</button>
+            </div>
+        </div>
     </div>
-    <script src="app.js?v=2"></script>
-    <script>
-        if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
-            });
-        }
-    </script>
+    <script src="app.js?v=3"></script>
 </body>
 </html>

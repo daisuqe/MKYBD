@@ -436,7 +436,11 @@ body {
 /* メニューダイアログ */
 .menu-dialog {
     width: 280px;
-    height: 380px;
+    height: auto;
+    max-height: calc(100% - 16px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    box-sizing: border-box;
     background: rgba(24, 24, 24, 0.95);
     border: 1px solid #3a3a3a;
     border-radius: 14px;
@@ -558,7 +562,7 @@ body {
     font-size: 22px;
     font-weight: bold;
     color: #f0f0f0;
-    margin-bottom: 15px;
+    margin-bottom: 8px;
     margin-top: 5px;
 }
 
@@ -566,7 +570,7 @@ body {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
 }
 
 .menu-btn {
@@ -590,6 +594,41 @@ body {
     background-color: rgba(80, 80, 80, 0.5);
     color: rgba(222, 222, 222, 0.3);
     cursor: not-allowed;
+}
+
+.menu-btn#btnOffline.on {
+    background-color: #0d5e17;
+}
+
+/* ヘルプダイアログ */
+.help-dialog {
+    width: 520px;
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 16px);
+    background: rgba(24, 24, 24, 0.95);
+    border: 1px solid #3a3a3a;
+    border-radius: 14px;
+    padding: 15px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+}
+
+.help-list {
+    width: 100%;
+    margin: 0 0 14px;
+    padding-left: 1.2em;
+    color: #dedede;
+    font-size: 14px;
+    line-height: 1.55;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    text-align: left;
+    box-sizing: border-box;
 }
 
 /* 確認ダイアログ */

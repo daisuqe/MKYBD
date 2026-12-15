@@ -370,6 +370,9 @@ const btnPush = document.getElementById('btnPush');
 const btnPop = document.getElementById('btnPop');
 const btnSave = document.getElementById('btnSave');
 const btnClear = document.getElementById('btnClear');
+const btnOffline = document.getElementById('btnOffline');
+const btnHelp = document.getElementById('btnHelp');
+const helpModal = document.getElementById('helpModal');
 const btnYes = document.getElementById('btnYes');
 const btnNo = document.getElementById('btnNo');
 
@@ -1628,6 +1631,23 @@ function setupEventListeners() {
         confirmModal.classList.add('active');
     });
 
+    btnOffline.addEventListener('click', () => {
+        setOfflineMode(!isOfflineMode());
+    });
+
+    btnHelp.addEventListener('click', () => {
+        closeMenu();
+        helpModal.classList.add('active');
+    });
+
+    document.getElementById('btnHelpClose').addEventListener('click', () => {
+        helpModal.classList.remove('active');
+    });
+
+    helpModal.addEventListener('click', (e) => {
+        if (e.target === helpModal) helpModal.classList.remove('active');
+    });
+
     btnYes.addEventListener('click', () => {
         confirmModal.classList.remove('active');
         if (confirmAction === "clear") {
@@ -1856,9 +1876,57 @@ function openMenu() {
     btnPop.disabled = !hasJournals;
     btnSave.disabled = !hasText;
     btnClear.disabled = !hasText;
+    updateOfflineButton();
 
     menuModal.classList.add('active');
 }
+
+// ─── Offline Mode (サービスワーカーのオン/オフ) ───
+const OFFLINE_MODE_KEY = "OfflineMode";
+const canUseServiceWorker = 'serviceWorker' in navigator &&
+    (location.protocol === 'http:' || location.protocol === 'https:');
+
+function isOfflineMode() {
+    try {
+        return localStorage.getItem(OFFLINE_MODE_KEY) === "1";
+    } catch(e) {
+        return false;
+    }
+}
+
+function updateOfflineButton() {
+    const on = isOfflineMode();
+    btnOffline.textContent = on ? "Offline Mode: ON" : "Offline Mode: OFF";
+    btnOffline.classList.toggle('on', on);
+    btnOffline.disabled = !canUseServiceWorker;
+}
+
+function setOfflineMode(on) {
+    try {
+        localStorage.setItem(OFFLINE_MODE_KEY, on ? "1" : "0");
+    } catch(e) {}
+    updateOfflineButton();
+    applyOfflineMode();
+}
+
+// ONなら sw.js を登録、OFFなら登録解除して保存したファイルを削除
+function applyOfflineMode() {
+    if (!canUseServiceWorker) return;
+    if (isOfflineMode()) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+    } else {
+        navigator.serviceWorker.getRegistrations()
+            .then(regs => Promise.all(regs.map(r => r.unregister())))
+            .catch(() => {});
+        if (window.caches) {
+            caches.keys()
+                .then(keys => Promise.all(keys.filter(k => k.startsWith('mkybd-')).map(k => caches.delete(k))))
+                .catch(() => {});
+        }
+    }
+}
+
+window.addEventListener('load', applyOfflineMode);
 
 function closeMenu() {
     menuModal.classList.remove('active');
@@ -1926,7 +1994,7 @@ function findKeyCoords(eventKey) {
 function setupPhysicalKeyboard() {
     window.addEventListener('keydown', (e) => {
         // ダイアログ表示中は物理入力を無効化
-        if (menuModal.classList.contains('active') || confirmModal.classList.contains('active') || popModal.classList.contains('active')) {
+        if (menuModal.classList.contains('active') || confirmModal.classList.contains('active') || popModal.classList.contains('active') || helpModal.classList.contains('active')) {
             return;
         }
 
